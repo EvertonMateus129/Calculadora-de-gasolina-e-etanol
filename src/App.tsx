@@ -3,9 +3,16 @@ import type { SyntheticEvent } from 'react';
 import logoImg from "./assets/logo.png";
 import './App.css'
 
+interface infoProps{
+  title: string;
+  gasolina: string | number;
+  alcool: string | number;
+}
+
 export default function App() {
   const [gasolinaInput, setGasolinaInput] = useState("")
   const [alcoolInput, setAlcoolInput] = useState("")
+  const [result, setResult] = useState<infoProps | null>(null)
 
   function calcular(event: SyntheticEvent<HTMLFormElement>){
    event.preventDefault()
@@ -13,15 +20,30 @@ export default function App() {
    let calc = Number(alcoolInput) / Number(gasolinaInput)
 
    if(calc <= 0.7){
-    alert("Compensa usar Alcool")
-
-    console.log(calc)
-   }else{
-    alert("Compensa usar Gasolina")
-
-    console.log(calc)
-   }
+    setResult({
+      title: "Compensa usar álcool",
+      gasolina: formatPrice(Number(gasolinaInput)),
+      alcool: formatPrice(Number(alcoolInput)),
+    });
+  } else {
+    setResult({
+      title: "Compensa usar Gasolina",
+      gasolina: formatPrice(Number(gasolinaInput)),
+      alcool: formatPrice(Number(alcoolInput)),
+    });
   }
+}
+
+function formatPrice(value: number) {
+  let formatValue = value.toLocaleString('pt-br',
+    {
+      style: 'currency',
+      currency: 'BRL'
+    }
+  )
+
+  return formatValue
+}
 
   return (
     <div>
@@ -62,6 +84,17 @@ export default function App() {
 
           <input type='submit' value="Calcular" className="button" />
         </form>
+
+
+      {result && Object.keys(result).length > 0 && (
+          <section className="result-container">
+          <h2 className="result-title">{result.title}</h2>
+
+          <span className="result-price">Álcool {result.alcool}</span>
+          <span className="result-price">Gasolina {result.gasolina}</span>
+        </section>
+      )}
+        
       </main>
     </div>
   );

@@ -48,3 +48,34 @@ div h1 {
     font-size: 22px;
     font-weight: bold;
 }
+
+
+.result-container {
+    background-color: #00b63e;
+    width: 100%;
+    max-width: 420px;
+    padding: 20px 28px;
+    border-radius: 4px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    margin: 24px 0;
+    transition: all 0.5s;
+}
+
+.result-container:hover {
+    transform: scale(1.05);
+}
+
+.result-title {
+    font-weight: bold;
+    font-size: 24px;
+    color: #fff;
+    margin-bottom: 16px;
+}
+
+.result-price{
+    color: #fff;
+    margin-bottom: 8px;
+    font-size: 20px;
+}
